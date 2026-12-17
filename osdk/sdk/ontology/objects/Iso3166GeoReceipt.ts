@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CompliancePhase } from './CompliancePhase.js';
+import type { Iso3166GeoSchemeEntry } from './Iso3166GeoSchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,32 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace LocalContentRule {
+export namespace Iso3166GeoReceipt {
   export type PropertyKeys =
-    | 'applicableSectors'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
-    | 'enforcementDate'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isMandatory'
-    | 'minimumDomesticShare'
-    | 'ruleCode'
-    | 'ruleId'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
-    | 'validationDigest';
+    | 'validationDigest'
+    | 'verifiedAt';
 
   export interface Links {
-    readonly phases: CompliancePhase.ObjectSet;
+    readonly schemeEntry: $SingleLinkAccessor<Iso3166GeoSchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ApplicableSectors'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly applicableSectors: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -56,12 +58,6 @@ export namespace LocalContentRule {
     /**
      *   property status: active
      *
-     *   display name: 'EnforcementDate'
-     */
-    readonly enforcementDate: $PropType['timestamp'] | undefined;
-    /**
-     *   property status: active
-     *
      *   display name: 'ExecutionMode'
      */
     readonly executionMode: $PropType['string'] | undefined;
@@ -74,27 +70,39 @@ export namespace LocalContentRule {
     /**
      *   property status: active
      *
-     *   display name: 'IsMandatory'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isMandatory: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'MinimumDomesticShare'
+     *   display name: 'ReceiptId'
      */
-    readonly minimumDomesticShare: $PropType['double'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'RuleCode'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly ruleCode: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RuleId'
+     *   display name: 'RootCid'
      */
-    readonly ruleId: $PropType['string'];
+    readonly rootCid: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'SchemeEntryId'
+     */
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -107,38 +115,44 @@ export namespace LocalContentRule {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'VerifiedAt'
+     */
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<LocalContentRule, LocalContentRule.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166GeoReceipt, Iso3166GeoReceipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof LocalContentRule.Props = keyof LocalContentRule.Props,
-  > = $Osdk.Instance<LocalContentRule, OPTIONS, K>;
+    K extends keyof Iso3166GeoReceipt.Props = keyof Iso3166GeoReceipt.Props,
+  > = $Osdk.Instance<Iso3166GeoReceipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof LocalContentRule.Props = keyof LocalContentRule.Props,
+    K extends keyof Iso3166GeoReceipt.Props = keyof Iso3166GeoReceipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface LocalContentRule extends $ObjectTypeDefinition {
+export interface Iso3166GeoReceipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'LocalContentRule';
-  primaryKeyApiName: 'ruleId';
+  apiName: 'Iso3166GeoReceipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: LocalContentRule.ObjectSet;
-    props: LocalContentRule.Props;
-    linksType: LocalContentRule.Links;
-    strictProps: LocalContentRule.StrictProps;
-    requiredProps: 'ruleId';
-    apiName: 'LocalContentRule';
-    description: 'A Georgian local-content regulation applicable to public-procurement tenders, defining minimum domestic participation thresholds.';
-    displayName: 'Local-Content Rule';
+    objectSet: Iso3166GeoReceipt.ObjectSet;
+    props: Iso3166GeoReceipt.Props;
+    linksType: Iso3166GeoReceipt.Links;
+    strictProps: Iso3166GeoReceipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Iso3166GeoReceipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISO3166-GEO.';
+    displayName: 'ISO3166-GEO Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -146,24 +160,24 @@ export interface LocalContentRule extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      phases: $ObjectMetadata.Link<CompliancePhase, true>;
+      schemeEntry: $ObjectMetadata.Link<Iso3166GeoSchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'ruleId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ApplicableSectors'
+       *   display name: 'CanonicalTargetId'
        */
-      applicableSectors: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -179,12 +193,6 @@ export interface LocalContentRule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'EnforcementDate'
-       */
-      enforcementDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
        *   display name: 'ExecutionMode'
        */
       executionMode: $PropertyDef<'string', 'nullable', 'single'>;
@@ -197,27 +205,39 @@ export interface LocalContentRule extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsMandatory'
+       *   display name: 'OntologyVerificationState'
        */
-      isMandatory: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'MinimumDomesticShare'
+       *   display name: 'ReceiptId'
        */
-      minimumDomesticShare: $PropertyDef<'double', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RuleCode'
+       *   display name: 'RepositoryAnchorId'
        */
-      ruleCode: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RuleId'
+       *   display name: 'RootCid'
        */
-      ruleId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'SchemeEntryId'
+       */
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -230,22 +250,28 @@ export interface LocalContentRule extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'VerifiedAt'
+       */
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.LocalContentRule';
+    rid: 'ri.Iso3166GeoReceipt';
     status: 'ACTIVE';
-    titleProperty: 'ruleId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const LocalContentRule = {
+export const Iso3166GeoReceipt = {
   type: 'object',
-  apiName: 'LocalContentRule',
+  apiName: 'Iso3166GeoReceipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'ruleId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.LocalContentRule',
+    rid: 'ri.Iso3166GeoReceipt',
   },
-} satisfies LocalContentRule & { internalDoNotUseMetadata: { rid: string } } as LocalContentRule;
+} satisfies Iso3166GeoReceipt & { internalDoNotUseMetadata: { rid: string } } as Iso3166GeoReceipt;

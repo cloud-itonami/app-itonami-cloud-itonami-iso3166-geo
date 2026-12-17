@@ -1,7 +1,10 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CompliancePhase } from './CompliancePhase.js';
+import type { Iso3166GeoConceptNode } from './Iso3166GeoConceptNode.js';
+import type { Iso3166GeoReceipt } from './Iso3166GeoReceipt.js';
+import type { RepositoryAnchor } from './RepositoryAnchor.js';
+import type { BunruiTaikeiScheme } from './BunruiTaikeiScheme.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,39 +18,49 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace StatuteReference {
+export namespace Iso3166GeoSchemeEntry {
   export type PropertyKeys =
-    | 'amendmentCount'
-    | 'articleNumber'
+    | 'canonicalParentScheme'
+    | 'canonicalTargetId'
+    | 'codebookDigest'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'inForceDate'
-    | 'lawNumber'
-    | 'paragraph'
-    | 'phaseId'
-    | 'statuteRefId'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'revisionLabel'
+    | 'schemeCode'
+    | 'schemeEntryId'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly phase: $SingleLinkAccessor<CompliancePhase>;
+    readonly canonicalScheme: $SingleLinkAccessor<BunruiTaikeiScheme>;
+    readonly conceptNodes: Iso3166GeoConceptNode.ObjectSet;
+    readonly persistenceReceipts: Iso3166GeoReceipt.ObjectSet;
+    readonly repositoryAnchor: $SingleLinkAccessor<RepositoryAnchor>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'AmendmentCount'
+     *   display name: 'CanonicalParentScheme'
      */
-    readonly amendmentCount: $PropType['integer'] | undefined;
+    readonly canonicalParentScheme: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ArticleNumber'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly articleNumber: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CodebookDigest'
+     */
+    readonly codebookDigest: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -75,33 +88,33 @@ export namespace StatuteReference {
     /**
      *   property status: active
      *
-     *   display name: 'InForceDate'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly inForceDate: $PropType['timestamp'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LawNumber'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly lawNumber: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'Paragraph'
+     *   display name: 'RevisionLabel'
      */
-    readonly paragraph: $PropType['string'] | undefined;
+    readonly revisionLabel: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PhaseId'
+     *   display name: 'SchemeCode'
      */
-    readonly phaseId: $PropType['string'] | undefined;
+    readonly schemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StatuteRefId'
+     *   display name: 'SchemeEntryId'
      */
-    readonly statuteRefId: $PropType['string'];
+    readonly schemeEntryId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -117,35 +130,35 @@ export namespace StatuteReference {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<StatuteReference, StatuteReference.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166GeoSchemeEntry, Iso3166GeoSchemeEntry.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof StatuteReference.Props = keyof StatuteReference.Props,
-  > = $Osdk.Instance<StatuteReference, OPTIONS, K>;
+    K extends keyof Iso3166GeoSchemeEntry.Props = keyof Iso3166GeoSchemeEntry.Props,
+  > = $Osdk.Instance<Iso3166GeoSchemeEntry, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof StatuteReference.Props = keyof StatuteReference.Props,
+    K extends keyof Iso3166GeoSchemeEntry.Props = keyof Iso3166GeoSchemeEntry.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface StatuteReference extends $ObjectTypeDefinition {
+export interface Iso3166GeoSchemeEntry extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'StatuteReference';
-  primaryKeyApiName: 'statuteRefId';
+  apiName: 'Iso3166GeoSchemeEntry';
+  primaryKeyApiName: 'schemeEntryId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: StatuteReference.ObjectSet;
-    props: StatuteReference.Props;
-    linksType: StatuteReference.Links;
-    strictProps: StatuteReference.StrictProps;
-    requiredProps: 'statuteRefId';
-    apiName: 'StatuteReference';
-    description: 'A reference to a specific article or provision of Georgian legislation relevant to market-entry compliance.';
-    displayName: 'Statute Reference';
+    objectSet: Iso3166GeoSchemeEntry.ObjectSet;
+    props: Iso3166GeoSchemeEntry.Props;
+    linksType: Iso3166GeoSchemeEntry.Links;
+    strictProps: Iso3166GeoSchemeEntry.StrictProps;
+    requiredProps: 'schemeEntryId';
+    apiName: 'Iso3166GeoSchemeEntry';
+    description: 'Confirmed canonical scheme entry aligned to oac.BunruiTaikeiScheme (ISO3166-GEO).';
+    displayName: 'ISO3166-GEO Scheme Entry';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,30 +166,39 @@ export interface StatuteReference extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      phase: $ObjectMetadata.Link<CompliancePhase, false>;
+      canonicalScheme: $ObjectMetadata.Link<BunruiTaikeiScheme, false>;
+      conceptNodes: $ObjectMetadata.Link<Iso3166GeoConceptNode, true>;
+      persistenceReceipts: $ObjectMetadata.Link<Iso3166GeoReceipt, true>;
+      repositoryAnchor: $ObjectMetadata.Link<RepositoryAnchor, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'statuteRefId';
+    primaryKeyApiName: 'schemeEntryId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'AmendmentCount'
+       *   display name: 'CanonicalParentScheme'
        */
-      amendmentCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      canonicalParentScheme: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ArticleNumber'
+       *   display name: 'CanonicalTargetId'
        */
-      articleNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CodebookDigest'
+       */
+      codebookDigest: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,33 +226,33 @@ export interface StatuteReference extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'InForceDate'
+       *   display name: 'OntologyVerificationState'
        */
-      inForceDate: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LawNumber'
+       *   display name: 'RepositoryAnchorId'
        */
-      lawNumber: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'Paragraph'
+       *   display name: 'RevisionLabel'
        */
-      paragraph: $PropertyDef<'string', 'nullable', 'single'>;
+      revisionLabel: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PhaseId'
+       *   display name: 'SchemeCode'
        */
-      phaseId: $PropertyDef<'string', 'nullable', 'single'>;
+      schemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StatuteRefId'
+       *   display name: 'SchemeEntryId'
        */
-      statuteRefId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -244,21 +266,21 @@ export interface StatuteReference extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.StatuteReference';
+    rid: 'ri.Iso3166GeoSchemeEntry';
     status: 'ACTIVE';
-    titleProperty: 'statuteRefId';
+    titleProperty: 'schemeEntryId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const StatuteReference = {
+export const Iso3166GeoSchemeEntry = {
   type: 'object',
-  apiName: 'StatuteReference',
+  apiName: 'Iso3166GeoSchemeEntry',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'statuteRefId',
+  primaryKeyApiName: 'schemeEntryId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.StatuteReference',
+    rid: 'ri.Iso3166GeoSchemeEntry',
   },
-} satisfies StatuteReference & { internalDoNotUseMetadata: { rid: string } } as StatuteReference;
+} satisfies Iso3166GeoSchemeEntry & { internalDoNotUseMetadata: { rid: string } } as Iso3166GeoSchemeEntry;

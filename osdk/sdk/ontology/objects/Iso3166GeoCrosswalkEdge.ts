@@ -1,7 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { CompliancePhase } from './CompliancePhase.js';
+import type { Iso3166GeoConceptNode } from './Iso3166GeoConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -15,39 +15,40 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace GovernorAuditLedger {
+export namespace Iso3166GeoCrosswalkEdge {
   export type PropertyKeys =
-    | 'actionType'
-    | 'actorId'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
-    | 'decisionRationale'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'hashChain'
-    | 'ledgerEntryId'
-    | 'phaseId'
-    | 'recordedAt'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
     | 'validationDigest';
 
   export interface Links {
-    readonly phase: $SingleLinkAccessor<CompliancePhase>;
+    readonly sourceConcept: $SingleLinkAccessor<Iso3166GeoConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'ActionType'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly actionType: $PropType['string'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ActorId'
+     *   display name: 'ConceptNodeId'
      */
-    readonly actorId: $PropType['string'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -57,9 +58,9 @@ export namespace GovernorAuditLedger {
     /**
      *   property status: active
      *
-     *   display name: 'DecisionRationale'
+     *   display name: 'CrosswalkEdgeId'
      */
-    readonly decisionRationale: $PropType['string'] | undefined;
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -81,27 +82,33 @@ export namespace GovernorAuditLedger {
     /**
      *   property status: active
      *
-     *   display name: 'HashChain'
+     *   display name: 'MappingRelation'
      */
-    readonly hashChain: $PropType['string'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'LedgerEntryId'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly ledgerEntryId: $PropType['string'];
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PhaseId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly phaseId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'RecordedAt'
+     *   display name: 'TargetConceptCode'
      */
-    readonly recordedAt: $PropType['timestamp'] | undefined;
+    readonly targetConceptCode: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'TargetSchemeCode'
+     */
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -117,35 +124,35 @@ export namespace GovernorAuditLedger {
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<GovernorAuditLedger, GovernorAuditLedger.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Iso3166GeoCrosswalkEdge, Iso3166GeoCrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof GovernorAuditLedger.Props = keyof GovernorAuditLedger.Props,
-  > = $Osdk.Instance<GovernorAuditLedger, OPTIONS, K>;
+    K extends keyof Iso3166GeoCrosswalkEdge.Props = keyof Iso3166GeoCrosswalkEdge.Props,
+  > = $Osdk.Instance<Iso3166GeoCrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof GovernorAuditLedger.Props = keyof GovernorAuditLedger.Props,
+    K extends keyof Iso3166GeoCrosswalkEdge.Props = keyof Iso3166GeoCrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface GovernorAuditLedger extends $ObjectTypeDefinition {
+export interface Iso3166GeoCrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'GovernorAuditLedger';
-  primaryKeyApiName: 'ledgerEntryId';
+  apiName: 'Iso3166GeoCrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: GovernorAuditLedger.ObjectSet;
-    props: GovernorAuditLedger.Props;
-    linksType: GovernorAuditLedger.Links;
-    strictProps: GovernorAuditLedger.StrictProps;
-    requiredProps: 'ledgerEntryId';
-    apiName: 'GovernorAuditLedger';
-    description: 'An immutable audit record of decisions and actions taken by the Market-Entry Compliance Governor.';
-    displayName: 'Governor Audit Ledger';
+    objectSet: Iso3166GeoCrosswalkEdge.ObjectSet;
+    props: Iso3166GeoCrosswalkEdge.Props;
+    linksType: Iso3166GeoCrosswalkEdge.Links;
+    strictProps: Iso3166GeoCrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Iso3166GeoCrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISO3166-GEO concepts to external registries.';
+    displayName: 'ISO3166-GEO Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -153,30 +160,30 @@ export interface GovernorAuditLedger extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      phase: $ObjectMetadata.Link<CompliancePhase, false>;
+      sourceConcept: $ObjectMetadata.Link<Iso3166GeoConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'ledgerEntryId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'ActionType'
+       *   display name: 'CanonicalTargetId'
        */
-      actionType: $PropertyDef<'string', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ActorId'
+       *   display name: 'ConceptNodeId'
        */
-      actorId: $PropertyDef<'string', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -186,9 +193,9 @@ export interface GovernorAuditLedger extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'DecisionRationale'
+       *   display name: 'CrosswalkEdgeId'
        */
-      decisionRationale: $PropertyDef<'string', 'nullable', 'single'>;
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -210,27 +217,33 @@ export interface GovernorAuditLedger extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HashChain'
+       *   display name: 'MappingRelation'
        */
-      hashChain: $PropertyDef<'string', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'LedgerEntryId'
+       *   display name: 'OntologyVerificationState'
        */
-      ledgerEntryId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PhaseId'
+       *   display name: 'RepositoryAnchorId'
        */
-      phaseId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RecordedAt'
+       *   display name: 'TargetConceptCode'
        */
-      recordedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'TargetSchemeCode'
+       */
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -244,21 +257,21 @@ export interface GovernorAuditLedger extends $ObjectTypeDefinition {
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.GovernorAuditLedger';
+    rid: 'ri.Iso3166GeoCrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'ledgerEntryId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const GovernorAuditLedger = {
+export const Iso3166GeoCrosswalkEdge = {
   type: 'object',
-  apiName: 'GovernorAuditLedger',
+  apiName: 'Iso3166GeoCrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'ledgerEntryId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.GovernorAuditLedger',
+    rid: 'ri.Iso3166GeoCrosswalkEdge',
   },
-} satisfies GovernorAuditLedger & { internalDoNotUseMetadata: { rid: string } } as GovernorAuditLedger;
+} satisfies Iso3166GeoCrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Iso3166GeoCrosswalkEdge;
